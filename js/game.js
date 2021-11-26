@@ -1,16 +1,16 @@
 
 
 class Game {
-    constructor(minions, stageMinions, session) {
+    constructor(minions, session) {
         this.minions = minions;
-        this.stageMinions = stageMinions;
         this.gold = 0;
         this.cpt = 0;
         this.combo = 0;
         this.money = 0;
         this.gps = 0;
         this.session = session;
-
+        this.maxPower = 100;
+        this.powerDraw = 0;
     }
 
 
@@ -19,11 +19,16 @@ class Game {
         let newh2 = document.getElementById("myH2");
         let newspan = document.getElementById("gpsView");
         let newDollar = document.getElementById("dollars");
+        let newNav = document.getElementById("power")
+        let SecondNav = document.getElementById("powerDraw")
+
 
         let inter = setInterval(() => {
             newDollar.innerHTML = " = " + this.money.toFixed(2) + " $";
             newh2.innerHTML = "<b>" + this.gold.toFixed(5) + " Etherum</b>";
-            newspan.innerHTML = `${this.gps.toFixed(5)}/s`
+            newspan.innerHTML = `${this.gps.toFixed(5)}/s`;
+            newNav.innerHTML = "Power: " + this.maxPower + "W";
+            SecondNav.innerHTML = "Power Draw: " + this.powerDraw + "W";
         }, 100)
 
     }
@@ -95,7 +100,16 @@ class Game {
 
     }
 
+    displayPowerDraw() {
+        let inter = setInterval(() => {
+            let powerUser = 0;
+            this.minions.forEach(function (element) {
+                powerUser += element.consommation * element.owned;
+            });
+            this.powerDraw = powerUser;
+        }, 100);
 
+    }
 
     displayShop() {
         let parent = document.getElementById("shop");
@@ -106,10 +120,10 @@ class Game {
             let newP = document.createElement("p");
             newP.innerHTML = element["id"] + ")<b> " + element["name"] + "</b><br>";
             let newSpan = document.createElement("span");
-            newSpan.innerHTML = "<fieldset>cost: " + element["cost"] + "<br> hash rate: " + element["gps"] + " eth<br>owned: " + element["owned"] + "</fieldset>";
+            newSpan.innerHTML = "<fieldset>cost: " + element["cost"] + "<br> hash rate: " + element["gps"] + " eth<br>owned: " + element["owned"] + "<br>power draw:" + element.consommation + "W</fieldset>";
             let newBtn = document.createElement("button");
             newBtn.id = "gpuBtn";
-            if (this.gold >= element.cost) {
+            if (this.gold >= element.cost || this.powerDraw >= this.power) {
                 newBtn.addEventListener('click', () => {
                     this.buyMinion(element['id']);
                 });
@@ -137,12 +151,16 @@ class Game {
             this.addGold(0.00023);
         });
     }
-    updateValues(gold, cpt, gps, money, combo) {
+    updateValues(minions, gold, cpt, gps, money, combo, consommation, power) {
+
+        this.minions = minions;
         this.gold = gold;
         this.cpt = cpt;
         this.gps = gps;
         this.money = money;
         this.combo = combo;
+        this.consommation = consommation;
+        this.power = power;
 
     }
 

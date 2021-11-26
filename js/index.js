@@ -1,18 +1,14 @@
 import { Game } from './game.js';
 var minions = [
-    { id: 1, name: "GT 710", cost: 0.01161, gps: 0.00023, owned: 0 },
-    { id: 2, name: "GTX 1050", cost: 0.03482, gps: 0.00046, owned: 0 },
-    { id: 3, name: "RX 580", cost: 0.06963, gps: 0.00115, owned: 0 }
-];
+    { id: 1, name: "GT 710", cost: 0.01161, gps: 0.00023, owned: 0, consommation: 19 },
+    { id: 2, name: "GTX 1050", cost: 0.03482, gps: 0.00046, owned: 0, consommation: 60 },
+    { id: 3, name: "RX 580", cost: 0.06963, gps: 0.00155, owned: 0, consommation: 190 },
+    { id: 4, name: "RTX 3060", cost: 0.1000, gps: 0.00355, owned: 0, consommation: 170 },
 
-var stageMinions = [
-    { id: 1, name: "GT 710", stage1: false, stage2: false, stage3: false },
-    { id: 2, name: "GTX 1050", stage1: false, stage2: false, stage3: false },
-    { id: 3, name: "RX 580", stage1: false, stage2: false, stage3: false }
 ];
 
 var actualSession = null;
-let instance = new Game(minions, stageMinions);
+let instance = new Game(minions);
 
 function initSession() {
 
@@ -41,10 +37,11 @@ function loadSession() {
     else {
         newName.innerHTML = name;
         var minions = userSession.minions;
-        var stageMinions = userSession.stageMinions;
-        instance.updateValues(userSession.gold, userSession.cpt, userSession.gps, userSession.money, userSession.combo)
+
+        instance.updateValues(userSession.minions, userSession.gold, userSession.cpt, userSession.gps, userSession.money, userSession.combo, userSession.consommation, userSession.power)
 
     }
+
     newName.id = "nameSession";
     parent.appendChild(newName);
     instance.displayShop();
@@ -70,6 +67,7 @@ instance.displayGold();
 instance.displayGPS();
 instance.displayShop();
 instance.displayButtons();
+instance.displayPowerDraw();
 sessionButtons();
 
 
