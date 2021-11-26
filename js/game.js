@@ -58,13 +58,13 @@ class Game {
 
             this.newPrice = this.minions[id - 1]["cost"] * 1.15;
             this.minions[id - 1]["cost"] = this.newPrice.toFixed(5);
-            if (this.minions[id - 1]["owned"])
-                if (this.cpt >= 10) {
-                    this.cpt = 0;
-                    this.combo++;
+
+            if (this.cpt >= 50) {
+                this.cpt = 0;
+                this.combo++;
 
 
-                }
+            }
             this.displayShop();
         }
     }
@@ -100,6 +100,14 @@ class Game {
         btn.addEventListener('click', () => {
             this.addGold(0.00023);
         });
+    }
+    updateValues(gold, cpt, gps, money, combo) {
+        this.gold = gold;
+        this.cpt = cpt;
+        this.gps = gps;
+        this.money = money;
+        this.combo = combo;
+
     }
 
 

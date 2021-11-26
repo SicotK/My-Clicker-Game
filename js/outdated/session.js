@@ -9,7 +9,6 @@ class SmartSession {
 
     createSession() {
 
-
         self.session = localStorage.setItem(self.name, JSON.stringify(self.data));
 
     }
