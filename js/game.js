@@ -1,15 +1,16 @@
 
 
 class Game {
-    constructor(minions, rigs, session) {
+    constructor(minions, stageMinions, session) {
         this.minions = minions;
-        this.rigs = rigs;
+        this.stageMinions = stageMinions;
         this.gold = 0;
         this.cpt = 0;
         this.combo = 0;
         this.money = 0;
         this.gps = 0;
         this.session = session;
+
     }
 
 
@@ -21,19 +22,46 @@ class Game {
 
         let inter = setInterval(() => {
             newDollar.innerHTML = " = " + this.money.toFixed(2) + " $";
-            newh2.innerHTML = this.gold.toFixed(5);
+            newh2.innerHTML = "<b>" + this.gold.toFixed(5) + " Etherum</b>";
             newspan.innerHTML = `${this.gps.toFixed(5)}/s`
         }, 100)
 
     }
+
+    checkMinion(minion) {
+        if (minion.owned >= 25 && minion.owned < 50) {
+            return minion.gps * (2 ** 1);
+        }
+        else if (minion.owned >= 50 && minion.owned < 100) {
+            return minion.gps * (2 ** 2);
+        }
+        else if (minion.owned >= 100 && minion.owned < 250) {
+            return minion.gps * (2 ** 3);
+        }
+        else if (minion.owned >= 250 && minion.owned < 1000) {
+            return minion.gps * (2 ** 4);
+        }
+        else if (minion.owned >= 1000) {
+            return minion.gps * (2 ** 5);
+        }
+        else {
+            return minion.gps
+        }
+
+    }
+
     getGps() {
         this.gps = 0;
         let new_gps = 0
         this.minions.forEach(function (element) {
-            new_gps += element.owned * element.gps;
-        });
+            let combo_gps = this.checkMinion(element);
+            new_gps += element.owned * combo_gps;
+
+        }.bind(this));
         this.gps = new_gps;
     }
+
+
     displayGPS() {
         let inter = setInterval(() => {
             this.getGps();
@@ -44,32 +72,32 @@ class Game {
     addGold(x) {
         this.gold += x * (2 ** this.combo);
         this.money = this.gold * 4348;
+        this.displayShop()
 
     }
     buyMinion(id) {
+        let minion = this.minions[id - 1];
 
-        if (this.minions[id - 1]["cost"] > this.gold) {
-            alert("You don't have enough currency..")
+        this.gold -= minion["cost"];
+        minion["owned"] += 1;
+        this.cpt++;
+
+        this.newPrice = minion["cost"] * 1.15;
+        minion["cost"] = this.newPrice.toFixed(5);
+
+        if (this.cpt >= 50) {
+            this.cpt = 0;
+            this.combo++;
+
+
         }
-        else {
-            this.gold -= this.minions[id - 1]["cost"];
-            this.minions[id - 1]["owned"] += 1;
-            this.cpt++;
+        this.displayShop();
 
-            this.newPrice = this.minions[id - 1]["cost"] * 1.15;
-            this.minions[id - 1]["cost"] = this.newPrice.toFixed(5);
-
-            if (this.cpt >= 50) {
-                this.cpt = 0;
-                this.combo++;
-
-
-            }
-            this.displayShop();
-        }
     }
-    displayShop() {
 
+
+
+    displayShop() {
         let parent = document.getElementById("shop");
         parent.innerHTML = "";
         this.minions.forEach(function (element) {
@@ -81,9 +109,17 @@ class Game {
             newSpan.innerHTML = "<fieldset>cost: " + element["cost"] + "<br> hash rate: " + element["gps"] + " eth<br>owned: " + element["owned"] + "</fieldset>";
             let newBtn = document.createElement("button");
             newBtn.id = "gpuBtn";
-            newBtn.addEventListener('click', () => {
-                this.buyMinion(element['id']);
-            });
+            if (this.gold >= element.cost) {
+                newBtn.addEventListener('click', () => {
+                    this.buyMinion(element['id']);
+                });
+            }
+            else {
+                newBtn.disabled = true;
+                newDiv.style.opacity = "50%";
+            }
+
+
 
             newBtn.innerHTML = "Buy it !";
 
@@ -110,7 +146,9 @@ class Game {
 
     }
 
+    electricity() {
 
+    }
 
 }
 export { Game };
