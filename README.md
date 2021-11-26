@@ -1,4 +1,4 @@
-# Groupe de garo_n 934946, Mining Game
+## Groupe de garo_n 934946, Mining Game
 Mining Game est un clicker Game classique codé en JS. 
 
 # F.A.Q
@@ -8,5 +8,5 @@ Comment enregistrer sa partie ?
     Il suffit de donner un nom dans le formulaire à gauche,
     puis de cliquer sur save !
     /!\ Si vous avancez après la sauvegarde, vous perdrez la progression acquise durant cette intervalle, il n'y a pas de sauvegarde automatique.
-    
+
 
