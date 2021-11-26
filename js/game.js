@@ -9,8 +9,9 @@ class Game {
         this.money = 0;
         this.gps = 0;
         this.session = session;
-        this.maxPower = 100;
+        this.maxPower = 200;
         this.powerDraw = 0;
+        this.powerPrice = 0.05;
     }
 
 
@@ -21,7 +22,7 @@ class Game {
         let newDollar = document.getElementById("dollars");
         let newNav = document.getElementById("power")
         let SecondNav = document.getElementById("powerDraw")
-
+        let ThirdNav = document.getElementById("powerUp");
 
         let inter = setInterval(() => {
             newDollar.innerHTML = " = " + this.money.toFixed(2) + " $";
@@ -29,6 +30,7 @@ class Game {
             newspan.innerHTML = `${this.gps.toFixed(5)}/s`;
             newNav.innerHTML = "Power: " + this.maxPower + "W";
             SecondNav.innerHTML = "Power Draw: " + this.powerDraw + "W";
+            ThirdNav.innerHTML = "Power Upgrade Price : " + this.powerPrice.toFixed(3);
         }, 100)
 
     }
@@ -99,6 +101,13 @@ class Game {
         this.displayShop();
 
     }
+    upgradePsu() {
+        this.gold -= this.powerPrice;
+        this.maxPower += 100;
+        this.powerPrice *= 1.15;
+        this.displayShop();
+
+    }
 
     displayPowerDraw() {
         let inter = setInterval(() => {
@@ -114,6 +123,25 @@ class Game {
     displayShop() {
         let parent = document.getElementById("shop");
         parent.innerHTML = "";
+        let psuDiv = document.createElement("div")
+        psuDiv.setAttribute("id", "psu");
+        let psuBtn = document.createElement("button");
+        psuBtn.innerHTML = "Upgrade Power !";
+        psuBtn.id = "gpuBtn";
+        if (this.gold >= this.powerPrice) {
+            psuBtn.addEventListener('click', () => {
+                this.upgradePsu();
+            });
+        }
+        else {
+            psuBtn.disabled = true;
+            psuDiv.style.opacity = "50%";
+
+        }
+
+        psuDiv.appendChild(psuBtn);
+
+        parent.appendChild(psuDiv);
         this.minions.forEach(function (element) {
             let newDiv = document.createElement("div");
             newDiv.setAttribute("id", "gpu");
@@ -123,10 +151,12 @@ class Game {
             newSpan.innerHTML = "<fieldset>cost: " + element["cost"] + "<br> hash rate: " + element["gps"] + " eth<br>owned: " + element["owned"] + "<br>power draw:" + element.consommation + "W</fieldset>";
             let newBtn = document.createElement("button");
             newBtn.id = "gpuBtn";
-            if (this.gold >= element.cost || this.powerDraw >= this.power) {
+            if (this.gold >= element.cost && this.maxPower >= this.powerDraw + element.consommation) {
                 newBtn.addEventListener('click', () => {
                     this.buyMinion(element['id']);
                 });
+
+
             }
             else {
                 newBtn.disabled = true;
@@ -141,6 +171,7 @@ class Game {
             newDiv.appendChild(newP);
             newDiv.appendChild(newBtn);
             parent.appendChild(newDiv);
+
         }.bind(this));
 
     }
@@ -151,7 +182,7 @@ class Game {
             this.addGold(0.00023);
         });
     }
-    updateValues(minions, gold, cpt, gps, money, combo, consommation, power) {
+    updateValues(minions, gold, cpt, gps, money, combo, powerDraw, maxPower, powerPrice) {
 
         this.minions = minions;
         this.gold = gold;
@@ -159,12 +190,9 @@ class Game {
         this.gps = gps;
         this.money = money;
         this.combo = combo;
-        this.consommation = consommation;
-        this.power = power;
-
-    }
-
-    electricity() {
+        this.powerDraw = powerDraw;
+        this.maxPower = maxPower;
+        this.powerPrice = powerPrice;
 
     }
 

@@ -37,8 +37,7 @@ function loadSession() {
     else {
         newName.innerHTML = name;
         var minions = userSession.minions;
-
-        instance.updateValues(userSession.minions, userSession.gold, userSession.cpt, userSession.gps, userSession.money, userSession.combo, userSession.consommation, userSession.power)
+        instance.updateValues(userSession.minions, userSession.gold, userSession.cpt, userSession.gps, userSession.money, userSession.combo, userSession.powerDraw, userSession.maxPower, userSession.powerPrice)
 
     }
 
